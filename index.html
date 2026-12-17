@@ -64,29 +64,7 @@
       --bronze-deep: #6b4e27;
       --pond-deep: #2d4f4f;
     }
-<!-- Background Music & Floating Button -->
-<audio id="bgMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
 
-<button id="musicBtn" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: #fff; border: 2px solid #c59d5f; color: #333; padding: 10px 16px; border-radius: 50px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer;">
-  🎵 Play Music
-</button>
-
-<script>
-  const music = document.getElementById('bgMusic');
-  const btn = document.getElementById('musicBtn');
-
-  function toggleMusic() {
-    if (music.paused) {
-      music.play();
-      btn.innerHTML = '⏸️ Pause Music';
-    } else {
-      music.pause();
-      btn.innerHTML = '🎵 Play Music';
-    }
-  }
-</script>
     body {
       background-color: var(--sand-bg);
       background-image:
@@ -1011,5 +989,28 @@
       initReveal();
     });
   </script>
+  <!-- Background Music & Floating Button -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: #fff; border: 2px solid #c59d5f; color: #333; padding: 10px 16px; border-radius: 50px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer;">
+  🎵 Play Music
+</button>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+      btn.innerHTML = '⏸️ Pause Music';
+    } else {
+      music.pause();
+      btn.innerHTML = '🎵 Play Music';
+    }
+  }
+</script>
 </body>
 </html>
