@@ -1007,6 +1007,12 @@ body.locked {
 </button>
 
 <script>
+  // Page open/refresh hote hi hamesha top par rakhein
+  if (window.location.hash) {
+    history.replaceState(null, null, ' ');
+  }
+  window.scrollTo(0, 0);
+
   const music = document.getElementById('bgMusic');
   const btn = document.getElementById('musicBtn');
 
@@ -1018,6 +1024,31 @@ body.locked {
       music.pause();
       btn.innerHTML = '🎵 Play Music';
     }
+  }
+
+  // Explore button par click karne par scroll unlock + song start + second page
+  const exploreBtn = document.getElementById('exploreBtn') || document.querySelector('a[href="#countdown-section"]');
+  const secondSection = document.getElementById('countdown-section');
+
+  if (exploreBtn) {
+    exploreBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      // 1. Scroll unlock
+      document.body.classList.remove('locked');
+
+      // 2. Song start
+      if (music && music.paused) {
+        music.play().then(() => {
+          btn.innerHTML = '⏸️ Pause Music';
+        }).catch(err => console.log("Audio play error:", err));
+      }
+
+      // 3. Second section par smooth scroll
+      if (secondSection) {
+        secondSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   }
 </script>
 </body>
